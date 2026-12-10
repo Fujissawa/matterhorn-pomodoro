@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#14171d">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matterhorn – focus timer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314171d'/%3E%3Cpath d='M3 27 L15 5 L18 10 L21 7 L29 27Z' fill='%236DC1EE'/%3E%3Cpath d='M15 5 L12 12 L15 11 L17 13 L18 10Z' fill='%23EBEBF0'/%3E%3C/svg%3E">
+</head>
+<body>
+<svg id="scene" viewBox="0 0 1330 745" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<defs>
+<linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="745"><stop offset="0" stop-color="#10131a"/><stop offset=".5" stop-color="#202632"/><stop offset=".8" stop-color="#3b4252"/><stop id="skyH" offset="1" stop-color="#52607a"/></linearGradient>
+<linearGradient id="mtn" gradientUnits="userSpaceOnUse" x1="40" y1="64" x2="1330" y2="588"><stop id="mt0" offset="0" stop-color="#6f7587"/><stop id="mt1" offset="1" stop-color="#454a59"/></linearGradient>
+<linearGradient id="shG" gradientUnits="userSpaceOnUse" x1="870" y1="0" x2="1300" y2="0"><stop offset="0" stop-color="#12151b" stop-opacity="0"/><stop offset="1" stop-color="#12151b" stop-opacity=".6"/></linearGradient>
+<linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBEBF0" stop-opacity=".55"/><stop offset="1" stop-color="#EBEBF0" stop-opacity="0"/></linearGradient>
+<linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f3947" stop-opacity=".75"/><stop offset="1" stop-color="#0f1217"/></linearGradient>
+<linearGradient id="aur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6DC1EE" stop-opacity="0"/><stop offset=".5" stop-color="#6DC1EE" stop-opacity=".2"/><stop offset="1" stop-color="#8fd3c4" stop-opacity="0"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#EBEBF0"/><stop offset=".3" stop-color="#6DC1EE" stop-opacity=".85"/><stop offset="1" stop-color="#6DC1EE" stop-opacity="0"/></radialGradient>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(55)"><line x1="0" y1="0" x2="0" y2="7" stroke="#424650" stroke-width="1.3"/></pattern>
+<filter id="blur"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="blur2"><feGaussianBlur stdDeviation="16"/></filter>
+<clipPath id="below"><rect x="-800" y="588" width="2930" height="157"/></clipPath>
+<clipPath id="mclip"><use id="mu" href="#mtnShape"/></clipPath>
+<g id="land">
+<g id="peakart"><path id="mtnShape" d="M40,588 C230,560 380,500 470,430 C560,360 640,300 700,250 C770,195 830,130 862,78 L872,64 L884,74 C905,120 925,170 940,215 C960,270 1000,330 1050,380 C1120,450 1220,520 1330,560 L2000,588 Z" fill="url(#mtn)"/>
+<g clip-path="url(#mclip)">
+<path d="M872,64 L840,150 L872,215 L904,120Z" fill="#EBEBF0" opacity=".1"/>
+<path d="M830,130 L770,200 L805,275 L862,205Z" fill="#12151b" opacity=".14"/>
+<path d="M770,200 L700,250 L725,335 L805,275Z" fill="#EBEBF0" opacity=".08"/>
+<path d="M700,250 L590,335 L640,425 L725,335Z" fill="#12151b" opacity=".16"/>
+<path d="M590,335 L470,430 L560,480 L640,425Z" fill="#EBEBF0" opacity=".08"/>
+<path d="M862,205 L805,275 L850,380 L930,300Z" fill="#EBEBF0" opacity=".06"/>
+<path d="M805,275 L725,335 L760,430 L850,380Z" fill="#12151b" opacity=".12"/>
+<path d="M725,335 L640,425 L690,520 L760,430Z" fill="#EBEBF0" opacity=".07"/>
+<path d="M930,300 L850,380 L900,470 L985,400Z" fill="#12151b" opacity=".1"/>
+<path d="M850,380 L760,430 L820,540 L900,470Z" fill="#EBEBF0" opacity=".06"/>
+<rect x="0" y="40" width="1330" height="260" fill="url(#snow)"/>
+<g fill="#EBEBF0" opacity=".93">
+<path d="M872,64 L862,78 C852,98 842,112 828,134 L846,142 L856,128 L866,150 L884,116 L898,112 L884,74Z"/>
+<path d="M818,152 L790,200 L808,214 L784,252 L804,262 L832,212 L848,190Z"/>
+<path d="M690,262 L722,252 L752,262 L782,250 L766,284 L730,292 L700,306Z"/>
+<path d="M610,330 L650,318 L690,330 L664,352 L632,360Z"/>
+</g>
+<path d="M868,80 C858,130 842,175 818,225 M846,200 C830,250 800,295 770,330 M900,110 C892,170 880,230 862,290" stroke="#EBEBF0" stroke-width="4" stroke-linecap="round" fill="none" opacity=".7"/>
+<path d="M880,90 C860,150 840,200 800,260 M850,120 C830,190 790,250 760,300 M900,180 C880,260 850,340 820,430 M940,260 C930,340 900,430 880,520 M800,330 C770,380 740,430 700,480 M700,250 C690,300 640,360 600,400 M760,200 C740,260 700,300 660,330" stroke="#424650" stroke-width="1.6" fill="none"/>
+</g>
+<path d="M872,64 C890,150 930,260 960,340 C985,420 1000,500 1010,588 L2000,588 L1330,560 C1220,520 1120,450 1050,380 C1000,330 960,270 940,215 C925,170 905,120 884,74 Z" fill="#1c2029" opacity=".62"/>
+<path d="M872,64 C890,150 930,260 960,340 C985,420 1000,500 1010,588 L2000,588 L1330,560 C1220,520 1120,450 1050,380 C1000,330 960,270 940,215 C925,170 905,120 884,74 Z" fill="url(#hatch)" opacity=".55" stroke="#424650" stroke-width="1.5"/>
+<g clip-path="url(#mclip)" fill="#EBEBF0"><path d="M930,205 L972,262 L996,330 L1034,380 L1008,402 L962,362 L942,300Z" opacity=".5"/><path d="M898,112 L920,170 L936,215 L920,222 L902,170Z" opacity=".6"/></g>
+<path id="mtnLine" d="M40,588 C230,560 380,500 470,430 C560,360 640,300 700,250 C770,195 830,130 862,78 L872,64 L884,74 C905,120 925,170 940,215 C960,270 1000,330 1050,380 C1120,450 1220,520 1330,560 L2000,588" fill="none" stroke="#424650" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<path d="M250,588 C330,530 430,486 540,494 C650,502 760,548 880,588Z" fill="#2c353c" stroke="#424650" stroke-width="1.5"/>
+<path d="M980,588 C1080,530 1190,505 1330,525 L2000,545 L2000,588Z" fill="#2a3338" stroke="#424650" stroke-width="1.5"/>
+<path d="M-800,588 L-800,515 C-600,490 -300,530 0,520 C120,500 220,520 320,588Z" fill="#2a3338" stroke="#424650" stroke-width="1.5"/>
+<path id="forest2" fill="#232830"/>
+<path id="forest" fill="#1b1f27"/>
+</g>
+</defs>
+<rect x="-800" y="-2500" width="2930" height="3245" fill="url(#sky)"/>
+<g id="stars" fill="#EBEBF0" opacity=".55"></g>
+<circle cx="1180" cy="130" r="20" fill="#EBEBF0" opacity=".9"/><circle cx="1180" cy="130" r="34" fill="none" stroke="#424650" stroke-width="1.5"/>
+<g class="aur" filter="url(#blur2)"><path d="M-800,170 C200,90 420,200 640,120 C860,40 1060,170 2130,80 L2130,140 C1060,230 860,100 640,190 C420,270 200,160 -800,240Z" fill="url(#aur)"/><path d="M-800,170 C200,90 420,200 640,120 C860,40 1060,170 2130,80 L2130,140 C1060,230 860,100 640,190 C420,270 200,160 -800,240Z" fill="url(#aur)" opacity=".6" transform="translate(120,70)"/></g>
+<g filter="url(#blur)" fill="#EBEBF0" opacity=".15"><ellipse cx="740" cy="178" rx="60" ry="16"/><ellipse cx="792" cy="164" rx="40" ry="14"/><ellipse cx="1090" cy="212" rx="90" ry="14"/><ellipse cx="1225" cy="242" rx="70" ry="12"/></g>
+<path d="M-800,588 L-800,430 L-700,380 L-620,450 L-520,360 L-420,440 L-330,400 L-240,470 L-150,420 L-70,480 L0,470 L60,420 L110,455 L180,380 L240,440 L300,400 L380,500 L440,588Z" fill="#2d3340" stroke="#424650" stroke-width="1.5"/>
+<path d="M980,560 L1040,470 L1085,500 L1150,420 L1200,455 L1250,385 L1330,430 L1400,400 L1480,470 L1560,390 L1650,460 L1740,410 L1830,480 L1930,430 L2130,470 L2130,588Z" fill="#2d3340" stroke="#424650" stroke-width="1.5"/>
+<path d="M60,420 L44,442 L60,436 L76,446Z M180,380 L160,408 L180,400 L200,412Z M300,400 L284,424 L300,418 L316,428Z M1150,420 L1131,447 L1148,440 L1165,452Z M1250,385 L1230,412 L1248,406 L1268,418Z M1085,500 L1072,516 L1086,512Z" fill="#EBEBF0" opacity=".85"/>
+<use href="#land"/>
+<g class="smoke" filter="url(#blur)" fill="#EBEBF0" opacity=".22"><ellipse cx="925" cy="80" rx="42" ry="11"/><ellipse cx="1010" cy="72" rx="80" ry="13"/><ellipse cx="1120" cy="62" rx="120" ry="14"/></g>
+<rect x="-800" y="588" width="2930" height="157" fill="#1a1e26"/>
+<rect x="-800" y="588" width="2930" height="157" fill="url(#lake)"/>
+<g clip-path="url(#below)" opacity=".6"><g transform="translate(0,1176) scale(1,-1)"><use href="#land"/></g></g>
+<rect x="-800" y="588" width="2930" height="157" fill="url(#lake)" opacity=".5"/>
+<g id="water" stroke="#424650" stroke-width="1.5" stroke-linecap="round"></g>
+<rect x="-800" y="587" width="2930" height="2" fill="#424650"/>
+<path d="M-800,745 L-800,672 L0,672 C90,660 190,690 250,745Z" fill="#1f2a2c" stroke="#424650" stroke-width="1.5"/>
+<path d="M760,745 C820,708 930,694 1010,702 C1090,710 1150,730 1190,745Z" fill="#1f2a2c" stroke="#424650" stroke-width="1.5"/>
+<path d="M1190,745 C1250,715 1300,700 1330,696 L2130,696 L2130,745Z" fill="#1f2a2c" stroke="#424650" stroke-width="1.5"/>
+<g transform="translate(972,668) scale(1.5)" stroke="#424650" stroke-width="1.5" stroke-linejoin="round"><path d="M0,10 L24,-2 L48,10Z" fill="#2a2e38"/><rect x="4" y="10" width="40" height="20" fill="#7a3f3b"/><g stroke="none" fill="#EBEBF0"><rect x="10" y="16" width="6" height="7" opacity=".85"/><rect x="22" y="16" width="6" height="7" opacity=".85"/><rect x="34" y="16" width="6" height="7" opacity=".5"/></g></g>
+<g id="pines" fill="#14171d"></g>
+<g id="trail" fill="none" stroke-linecap="round">
+<path id="s0" d="M560,574 C600,540 520,480 600,430 C650,400 640,330 700,284" stroke="#424650" stroke-width="3" stroke-dasharray="2 8"/>
+<path id="s1" d="M700,284 C765,272 705,228 785,208 C815,198 800,170 826,154" stroke="#424650" stroke-width="3" stroke-dasharray="2 8"/>
+<path id="s2" d="M826,154 C846,146 852,128 860,112 C866,100 868,84 872,72" stroke="#424650" stroke-width="3" stroke-dasharray="2 8"/>
+<path id="walked" stroke="#6DC1EE" stroke-width="2.5"/>
+</g>
+<g id="huts" fill="#EBEBF0" stroke="#14171d" stroke-width="1"></g>
+<g id="cps"></g>
+<g id="me"><circle class="pulse" r="26" fill="url(#glow)"/><circle r="4.5" fill="#EBEBF0"/></g>
+</svg>
+
+<div class="hud">
+  <div id="mode">FOCUS</div>
+  <div id="clock" role="timer" aria-live="off">50:00</div>
+  <div id="bar" aria-hidden="true"></div>
+  <div class="info"><span class="k">Peak</span><select id="peak" aria-label="Mountain"></select><span class="k">Altitude</span><span id="alt" class="num">1,608 M</span><span class="k">Next</span><span id="next">HÖRNLI HUT</span></div>
+  <div class="ctl">
+    <button id="go" class="primary">Start</button>
+    <button id="reset">Reset</button>
+    <button id="brown" aria-pressed="false">Brown noise off</button>
+    <button id="video" aria-pressed="false" title="Plays a YouTube video as background sound while you focus. Loads the YouTube player only when turned on.">Video sound off</button>
+    <button id="ntf" aria-pressed="false" hidden>Alerts off</button>
+  </div>
+  <details><summary>Settings</summary>
+    <div class="set">
+      <label>Focus (min)<input id="cf" type="number" min="1" max="120"></label>
+      <label>Short break<input id="cs" type="number" min="1" max="60"></label>
+      <label>Long break<input id="cl" type="number" min="1" max="90"></label>
+      <label>Sound volume<input id="vol" type="range" min="0" max="100"></label>
+    </div>
+  </details>
+  <aside id="vpanel" class="vpanel" hidden aria-label="Video sound player">
+    <div class="vhead"><span>Video sound</span><a id="vlink" target="_blank" rel="noopener noreferrer">Open on YouTube</a></div>
+    <div id="vbox"></div>
+  </aside>
+  <div class="keys">Space start/pause · R reset · B brown noise · V video sound</div>
+</div>
+
+<details class="study" id="study" open>
+  <summary><span class="h">Study log</span><span class="num" id="sum"></span></summary>
+  <div class="stats">
+    <span><span class="k">Streak</span><span class="num" id="st-streak">0</span></span>
+    <span><span class="k">Best</span><span class="num" id="st-best">0</span></span>
+    <span><span class="k">Days</span><span class="num" id="st-days">0</span></span>
+    <span><span class="k">Today</span><span class="num" id="st-today">0</span></span>
+  </div>
+  <div class="hm">
+    <div class="days-lbl"><span>Mon</span><span>Wed</span><span>Fri</span></div>
+    <div class="scroller" id="scroller"><div class="months" id="months"></div><div class="cells" id="cells"></div></div>
+  </div>
+  <div class="foot">
+    <button id="check">Mark today as studied</button>
+    <div class="legend">Less <i class="c0"></i><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i> More</div>
+  </div>
+  <div class="foot2">
+    <button id="exp">Export backup</button><button id="imp">Import backup</button>
+    <input type="file" id="impf" accept="application/json,.json" hidden>
+    <span class="note" id="note"></span>
+  </div>
+</details>
+
+<div class="side">
+<details class="ach" id="todo" open>
+  <summary><span class="h">Checklist</span><span class="num" id="todosum"></span></summary>
+  <ul class="tl" id="tl"></ul>
+  <p class="tempty" id="tempty">Nothing here yet. Add what you want to do, for example "Study AWS" or "10 push-ups".</p>
+  <form class="add" id="addf" autocomplete="off">
+    <input type="text" id="ti" maxlength="80" placeholder="Add a task" aria-label="New task">
+    <select id="tk" aria-label="Repeat"><option value="d">Daily</option><option value="t">Today only</option></select>
+    <button type="submit">Add</button>
+  </form>
+</details>
+<details class="ach" id="ach">
+  <summary><span class="h">Achievements</span><span class="num" id="achsum"></span></summary>
+  <div class="badges" id="badges"></div>
+</details>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

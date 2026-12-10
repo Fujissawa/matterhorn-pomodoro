@@ -1,0 +1,11 @@
+dist
+dist-single
+node_modules
+package-lock.json
+test-results
+playwright-report
+# hand-aligned SVG and data tables: reformatting would only make them harder to read
+index.html
+src/peaks.ts
+public
+terminal

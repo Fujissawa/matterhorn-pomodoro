@@ -1,0 +1,28 @@
+@media (prefers-reduced-motion: reduce) {
+  .pulse,
+  .smoke,
+  .aur {
+    animation: none;
+  }
+  .toast {
+    transition: none;
+  }
+}
+@media (max-width: 640px) {
+  .vpanel {
+    position: static;
+    width: auto;
+    max-width: none;
+    margin-top: 14px;
+  }
+  .keys {
+    display: none;
+  }
+  .side {
+    top: auto;
+    right: auto;
+    left: 20px;
+    bottom: 88px;
+    max-height: calc(100vh - 340px);
+  }
+}

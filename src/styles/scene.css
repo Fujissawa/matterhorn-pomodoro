@@ -1,0 +1,40 @@
+#scene text {
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  paint-order: stroke;
+  stroke: #14171d;
+  stroke-opacity: 0.8;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+#scene .nm {
+  fill: var(--blue);
+}
+#scene .al {
+  fill: var(--num);
+}
+#scene .reached .nm {
+  fill: var(--head);
+}
+.pulse {
+  animation: pulse 2.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.smoke,
+.aur {
+  animation: drift 20s ease-in-out infinite alternate;
+}
+@keyframes pulse {
+  50% {
+    transform: scale(1.35);
+    opacity: 0.7;
+  }
+}
+@keyframes drift {
+  to {
+    transform: translate(40px, -6px);
+  }
+}

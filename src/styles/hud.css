@@ -1,0 +1,98 @@
+.hud {
+  position: absolute;
+  left: clamp(20px, 5vw, 80px);
+  top: clamp(24px, 6vh, 70px);
+  z-index: 2;
+  max-width: calc(100% - 40px);
+}
+#mode {
+  font-size: 14px;
+  letter-spacing: 0.5em;
+  color: var(--head);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+#clock {
+  font-size: clamp(76px, 12vw, 160px);
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  margin: 0.1em 0 0.2em -0.04em;
+  color: var(--num);
+  font-variant-numeric: tabular-nums;
+}
+#bar {
+  display: flex;
+  gap: 6px;
+  width: min(470px, 84vw);
+  height: 3px;
+}
+#bar i {
+  display: block;
+  height: 100%;
+  background: var(--line);
+  overflow: hidden;
+}
+#bar i b {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+}
+.info {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 24px;
+  margin-top: 22px;
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.info .k {
+  color: var(--head);
+}
+.info .num {
+  color: var(--num);
+}
+.ctl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+.set {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.set label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.set input {
+  width: 70px;
+  background: transparent;
+  color: var(--num);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 6px;
+  font: inherit;
+  letter-spacing: 0.05em;
+}
+.set input[type='range'] {
+  accent-color: var(--blue);
+  padding: 0;
+  border: 0;
+}
+.keys {
+  margin-top: 16px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--num);
+  text-transform: uppercase;
+}
+#vol {
+  width: 130px;
+}

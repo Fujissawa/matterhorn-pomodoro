@@ -1,0 +1,27 @@
+version: 2
+updates:
+  # npm packages (all of them are devDependencies: the published app has no runtime dependencies)
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      dev-dependencies:
+        dependency-type: development
+        update-types: [minor, patch]
+    ignore:
+      # typescript-eslint does not support TypeScript 6.1 or newer yet. Remove this once it does.
+      - dependency-name: typescript
+        versions: ['>=6.1.0']
+
+  # the GitHub Actions used by the workflow (keeps the pinned SHAs current)
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns: ['*']
