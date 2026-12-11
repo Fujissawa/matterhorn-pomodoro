@@ -8,6 +8,8 @@ No account, no backend, no tracking: your data stays in your browser. By default
 
 Written in **TypeScript** and **CSS**, built with **Vite**. The build turns the TypeScript into plain JavaScript.
 
+![png](matterhorn-pomodoro.png)
+
 ## Features
 
 - Cycle of 4 focus sessions: **50 min** focus, **10 min** short break, **15 min** long break (configurable)
