@@ -23,9 +23,12 @@ describe('the whole app', () => {
     expect(document.getElementById('snd')).toBeNull();
   });
 
-  it('study log: 53 weeks, today marked, all 12 months labelled', async () => {
+  it('study log: about a year of weeks, today marked, all 12 months labelled', async () => {
     await boot();
-    expect(qa('#cells i').length).toBe(371);
+    const n = qa('#cells i').length;
+    expect(n % 7).toBe(0);
+    expect(n / 7).toBeGreaterThanOrEqual(48);
+    expect(n / 7).toBeLessThanOrEqual(53);
     expect(q('#cells i.today')).not.toBeNull();
     const labels = qa('#months span').map((s) => s.textContent);
     MONTHS.forEach((m) => expect(labels).toContain(m));
@@ -127,12 +130,21 @@ describe('study log month labels', () => {
     return qa('#months span').map((s) => s.textContent);
   };
 
-  it('in December the current Dec is at the END and the old one is not repeated at the start', async () => {
+  it('in December the graph starts at Jan and Dec only appears once, at the end', async () => {
     const l = await labelsOn('2026-12-03T12:00:00');
+    expect(l[0]).toBe('Jan');
     expect(l[l.length - 1]).toBe('Dec');
     expect(l.filter((m) => m === 'Dec').length).toBe(1);
-    expect(l[0]).toBe('Jan');
     expect(qa('#months span').pop()!.className).toBe('end');
+  });
+
+  it("no day of last year's same month is shown: the first visible day is Jan 1 and no column is empty", async () => {
+    await labelsOn('2026-12-13T12:00:00');
+    const shown = qa<HTMLElement>('#cells i:not(.out)').map((c) => c.dataset.k!);
+    expect(shown[0]).toBe('2026-01-01');
+    expect(shown.filter((k) => k.startsWith('2025-'))).toEqual([]);
+    expect(qa('#cells i.out').length).toBeLessThan(7); // only the start of Jan 1's week is blank
+    expect(shown[shown.length - 1]).toBe('2026-12-19'); // the grid ends with today's week
   });
 
   it('every month of the year is labelled, in any season', async () => {

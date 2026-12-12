@@ -57,7 +57,7 @@ test('checklist: add, tick, survive a reload', async ({ page }) => {
   await expect(page.locator('#tl li')).toHaveCount(2);
 });
 
-test('study log: in December the current Dec is the LAST label and the first is Jan', async ({ page }) => {
+test('study log: in December the graph goes Jan ... Nov Dec, with no Dec at the start', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-03T12:00:00'));
   await page.goto('/');
   const labels = await page.locator('#months span').allTextContents();
@@ -81,7 +81,7 @@ test('installable and offline: manifest + icons are served and the app reloads w
   await context.setOffline(true);
   await page.reload();
   await expect(page.locator('#clock')).toHaveText('50:00');
-  await expect(page.locator('#cells i')).toHaveCount(371);
+  await expect(page.locator('#cells i.today')).toHaveCount(1);
   await context.setOffline(false);
 });
 

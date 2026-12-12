@@ -121,6 +121,10 @@
   opacity: 0.25;
   pointer-events: none;
 }
+.cells i.out {
+  visibility: hidden;
+  pointer-events: none;
+}
 .cells i.today {
   outline: 1.5px solid var(--head);
   outline-offset: 1px;

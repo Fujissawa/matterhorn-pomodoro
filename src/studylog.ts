@@ -71,12 +71,15 @@ export function streaks(): Streaks {
 let scrolled = false;
 
 export function renderLog(): void {
-  const weeks = 53,
-    P = 14; // 53 weeks = a full year, 14px per column
+  const P = 14; // 14px per column
   const today = new Date();
   today.setHours(0, 0, 0, 0);
-  const start = new Date(today);
-  start.setDate(today.getDate() - today.getDay() - (weeks - 1) * 7); // weeks start on Sunday
+  // The log covers this month + the 11 before it, so this same month last year (e.g. Dec 2025 before Jan 2026)
+  // never shows up: December only appears once, at the right end, next to its label.
+  const first = new Date(today.getFullYear() - 1, today.getMonth() + 1, 1);
+  const start = new Date(first);
+  start.setDate(first.getDate() - first.getDay()); // weeks start on Sunday
+  const weeks = Math.round((today.getTime() - start.getTime()) / (7 * 864e5) - today.getDay() / 7) + 1;
   const cells = $('cells'),
     months = $('months'),
     tk = ymd(today);
@@ -91,6 +94,13 @@ export function renderLog(): void {
     const k = ymd(d),
       r = log[k],
       future = d > today;
+    if (d < first) {
+      // days before the 1st in the first column: keep the slot (weekday rows stay aligned) but show nothing
+      const c = document.createElement('i');
+      c.className = 'out';
+      cells.appendChild(c);
+      continue;
+    }
     const nice = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
     const c = document.createElement('i');
     c.className =
@@ -104,9 +114,9 @@ export function renderLog(): void {
           ? `Studied (ticked) · ${nice}`
           : `No study · ${nice} (click to tick)`;
     cells.appendChild(c);
-    if (i % 7 === 0 && d.getMonth() !== lastM) {
+    if ((i % 7 === 0 || d.getTime() === first.getTime()) && d.getMonth() !== lastM) {
       lastM = d.getMonth();
-      labels.push({ col: i / 7, text: d.toLocaleDateString('en-US', { month: 'short' }) });
+      labels.push({ col: Math.floor(i / 7), text: d.toLocaleDateString('en-US', { month: 'short' }) });
     }
   }
   // a month that owns only one column at the very start would collide with the next label: drop that one, never a later month
@@ -116,9 +126,6 @@ export function renderLog(): void {
   const last = labels[labels.length - 1];
   const atEnd = !last || last.text !== thisMonth;
   if (atEnd) labels.push({ col: weeks - 1, text: thisMonth });
-  // The window is 53 weeks, so the oldest label can have the same name as the current month (Dec ... Dec).
-  // Keep the one at the end, where "now" is.
-  if (labels.length > 1 && labels[0].text === thisMonth) labels.shift();
   labels.forEach((l, i) => {
     const sp = document.createElement('span');
     sp.textContent = l.text;
