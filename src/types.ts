@@ -6,16 +6,20 @@ export interface Config {
   long: number;
   brown: boolean;
   video: boolean;
+  /** YouTube ID of the video sound */
+  vid: string;
   vol: number;
   peak: string;
   notify: boolean;
   hinted: boolean;
 }
 
-/** One day of the study log: `s` = finished focus sessions, `m` = ticked by hand. */
+/** One day of the study log: `s` = finished focus sessions, `m` = ticked by hand,
+    `t` = what was studied in each session (optional, in the order they were noted). */
 export interface LogDay {
   s: number;
   m: number;
+  t?: string[];
 }
 export type Log = Record<string, LogDay>;
 

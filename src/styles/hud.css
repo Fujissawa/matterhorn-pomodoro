@@ -81,6 +81,10 @@
   font: inherit;
   letter-spacing: 0.05em;
 }
+.set .vurl input {
+  width: 260px;
+  max-width: 100%;
+}
 .set input[type='range'] {
   accent-color: var(--blue);
   padding: 0;

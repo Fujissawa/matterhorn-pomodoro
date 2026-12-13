@@ -12,6 +12,7 @@ import { renderPeaks, initPeakUI, unlocked } from './peakui';
 import { buildBar, render } from './render';
 import { initNotify } from './notify';
 import { initTimer, restoreTimer } from './timer';
+import { initTopics } from './topics';
 import { initControls } from './controls';
 import { initBackup, status } from './backup';
 import { toast } from './toast';
@@ -34,6 +35,7 @@ export function init(): void {
   initPeakUI();
   initNotify();
   initTimer();
+  initTopics();
   initControls();
   initBackup();
 

@@ -6,6 +6,7 @@ import { ctx, bell, play, SND, setBrown } from './audio';
 import { notify, hintAlerts } from './notify';
 import { toast } from './toast';
 import { addSession } from './studylog';
+import { askTopic } from './topics';
 import { summit } from './peakui';
 import { buildBar, render } from './render';
 import { saveVideoTime, syncVideo } from './video';
@@ -23,7 +24,7 @@ export function advance(natural?: boolean, quiet?: boolean): void {
   if (was === 'focus') {
     if (natural) {
       S.done++;
-      addSession();
+      askTopic(addSession());
       if (S.done >= 4) summit();
     }
     S.mode = S.done >= 4 ? 'long' : 'short';

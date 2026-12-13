@@ -10,10 +10,31 @@ const KEY = 'matterhorn-study';
 
 export const log: Log = {};
 
+export const MAX_TOPIC = 80;
+export const MAX_TOPICS = 99;
+
+/** One topic as typed by the user or read from an imported file: plain text, one line, at most 80 characters. */
+export const cleanTopic = (x: unknown): string =>
+  typeof x === 'string' ? x.replace(/\s+/g, ' ').trim().slice(0, MAX_TOPIC) : '';
+
+/** A usable list of topics, or undefined (never an empty array, so days without notes stay as they were). */
+export function cleanTopics(x: unknown): string[] | undefined {
+  if (!Array.isArray(x)) return undefined;
+  const t = x.map(cleanTopic).filter(Boolean).slice(0, MAX_TOPICS);
+  return t.length ? t : undefined;
+}
+
 export function loadLog(): void {
   const l = load<Log>(KEY, {});
   for (const k of Object.keys(log)) delete log[k];
-  if (!Array.isArray(l)) Object.assign(log, l);
+  if (Array.isArray(l)) return;
+  Object.assign(log, l);
+  for (const r of Object.values(log)) {
+    if (!r || typeof r !== 'object' || !('t' in r)) continue;
+    const t = cleanTopics(r.t);
+    if (t) r.t = t;
+    else delete r.t;
+  }
 }
 
 export const saveLog = (): void => store(KEY, log);
@@ -24,13 +45,47 @@ export const lvl = (r: LogDay | undefined): number =>
 
 export const sessions = (): number => Object.values(log).reduce((a, r) => a + (r.s || 0), 0);
 
-export function addSession(): void {
+/** Counts one finished focus session for today. Returns the day it was counted on. */
+export function addSession(): string {
   const now = new Date(),
     k = ymd(now);
   (log[k] ??= { s: 0, m: 0 }).s++;
   saveLog();
   renderLog();
   emit('session', now);
+  return k;
+}
+
+/** Notes what was studied in one session of day `k` ("Bretton Woods"). Empty text is ignored. */
+export function addTopic(k: string, text: string): boolean {
+  const t = cleanTopic(text),
+    r = log[k];
+  if (!t || !r || !r.s) return false;
+  const list = (r.t ??= []);
+  if (list.length >= MAX_TOPICS) return false;
+  list.push(t);
+  saveLog();
+  renderLog();
+  return true;
+}
+
+/** "Bretton Woods ×2 · AWS IAM": same topics grouped, in the order they were first noted. */
+export function topicSummary(t: string[] | undefined): string {
+  const n = new Map<string, number>();
+  (t ?? []).forEach((x) => n.set(x, (n.get(x) ?? 0) + 1));
+  return [...n].map(([x, c]) => (c > 1 ? `${x} ×${c}` : x)).join(' · ');
+}
+
+/** Distinct topics, most recent first (for the suggestions in the "What did you study?" box). */
+export function recentTopics(max = 10): string[] {
+  const out: string[] = [];
+  for (const k of Object.keys(log).sort().reverse()) {
+    for (const x of [...(log[k].t ?? [])].reverse()) {
+      if (!out.includes(x)) out.push(x);
+      if (out.length >= max) return out;
+    }
+  }
+  return out;
 }
 
 export function toggleDay(k: string): void {
@@ -109,7 +164,7 @@ export function renderLog(): void {
     c.title = future
       ? nice
       : r && r.s
-        ? `${r.s} focus session${r.s > 1 ? 's' : ''} · ${nice}`
+        ? `${r.s} focus session${r.s > 1 ? 's' : ''} · ${nice}` + (r.t ? '\n' + topicSummary(r.t) : '')
         : r && r.m
           ? `Studied (ticked) · ${nice}`
           : `No study · ${nice} (click to tick)`;
@@ -141,6 +196,9 @@ export function renderLog(): void {
   $('st-best').textContent = String(st.best);
   $('st-days').textContent = String(st.days);
   $('st-today').textContent = String((t && t.s) || 0);
+  const tp = $('topics');
+  tp.hidden = !t?.t;
+  $('topics-list').textContent = topicSummary(t?.t);
   $('sum').textContent = st.cur + (st.cur === 1 ? ' day' : ' days') + ' streak';
   const check = $<HTMLButtonElement>('check');
   check.textContent = done ? '✓ Studied today' : 'Mark today as studied';

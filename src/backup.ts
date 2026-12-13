@@ -3,7 +3,7 @@ import { $ } from './dom';
 import { DATA_VERSION, canWrite } from './storage';
 import { PEAKS } from './peaks';
 import { meta, saveMeta, summits } from './meta';
-import { log, saveLog, renderLog } from './studylog';
+import { log, saveLog, renderLog, cleanTopics, MAX_TOPICS } from './studylog';
 import { ACH, checkAch } from './achievements';
 import { todos, cleanTodo, saveTodos, renderTodos, MAX_TODOS } from './todos';
 import { renderPeaks } from './peakui';
@@ -84,6 +84,14 @@ export function importData(file: File | undefined): void {
       const cur = (log[k] ??= { s: 0, m: 0 });
       cur.s = Math.max(cur.s, s);
       cur.m = cur.m || m;
+      const t = cleanTopics(r.t);
+      if (t) {
+        // merge: keep ours, add the imported notes we do not have yet (so importing twice adds nothing)
+        const mine = (cur.t ??= []);
+        t.forEach((x) => {
+          if (!mine.includes(x) && mine.length < MAX_TOPICS) mine.push(x);
+        });
+      }
       days++;
     }
     const mm = isRecord(d.meta) ? d.meta : {};

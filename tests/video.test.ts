@@ -173,3 +173,86 @@ describe('video sound', () => {
     });
   });
 });
+
+describe('choosing the video in Settings', () => {
+  it('understands bare IDs and the common YouTube link shapes, and rejects anything else', async () => {
+    const { parseVideoId } = await import('../src/config');
+    const id = 'dQw4w9WgXcQ';
+    for (const s of [
+      id,
+      `  ${id}  `,
+      `https://www.youtube.com/watch?v=${id}`,
+      `https://www.youtube.com/watch?list=PL1&v=${id}&t=42s`,
+      `youtube.com/watch?v=${id}`,
+      `https://m.youtube.com/watch?v=${id}`,
+      `https://music.youtube.com/watch?v=${id}`,
+      `https://youtu.be/${id}?si=abc`,
+      `https://www.youtube.com/shorts/${id}`,
+      `https://www.youtube.com/embed/${id}`,
+      `https://www.youtube-nocookie.com/embed/${id}`,
+      `https://www.youtube.com/live/${id}`,
+    ])
+      expect(parseVideoId(s), s).toBe(id);
+    for (const s of [
+      '',
+      'hello',
+      'dQw4w9WgXc', // 10 chars
+      `https://evil.example/watch?v=${id}`,
+      `https://youtube.com.evil.example/watch?v=${id}`,
+      'https://www.youtube.com/watch?v=<script>',
+      'javascript:alert(1)',
+    ])
+      expect(parseVideoId(s), s).toBeNull();
+  });
+
+  it('shows the current video, and a new link is saved and used by the player from the start', async () => {
+    await boot({ 'matterhorn-video': JSON.stringify({ t: 300 }) });
+    const input = q<HTMLInputElement>('#vurl');
+    expect(input.value).toBe('qB3g1rMye7Q');
+    input.value = 'https://youtu.be/dQw4w9WgXcQ';
+    input.dispatchEvent(new Event('change'));
+    expect(input.value).toBe('dQw4w9WgXcQ');
+    expect(JSON.parse(localStorage.getItem('matterhorn')!).vid).toBe('dQw4w9WgXcQ');
+    expect(localStorage.getItem('matterhorn-video')).toBeNull(); // the old position is forgotten
+    expect(q<HTMLAnchorElement>('#vlink').href).toBe('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+    q('#video').click();
+    const u = new URL(frame()!.src);
+    expect(u.pathname).toBe('/embed/dQw4w9WgXcQ');
+    expect(u.searchParams.get('playlist')).toBe('dQw4w9WgXcQ');
+    expect(u.searchParams.has('start')).toBe(false);
+  });
+
+  it('swaps the player right away while the sound is on', async () => {
+    await boot();
+    q('#video').click();
+    const old = frame()!;
+    const input = q<HTMLInputElement>('#vurl');
+    input.value = 'dQw4w9WgXcQ';
+    input.dispatchEvent(new Event('change'));
+    expect(old.isConnected).toBe(false);
+    expect(document.querySelectorAll('#vbox iframe')).toHaveLength(1);
+    expect(new URL(frame()!.src).pathname).toBe('/embed/dQw4w9WgXcQ');
+    expect(new URL(frame()!.src).searchParams.get('autoplay')).toBe('1');
+    expect(panel().hidden).toBe(false);
+  });
+
+  it('keeps the current video when the text is not a YouTube video, and survives a bad saved value', async () => {
+    await boot();
+    const input = q<HTMLInputElement>('#vurl');
+    input.value = 'not a video';
+    input.dispatchEvent(new Event('change'));
+    expect(input.value).toBe('qB3g1rMye7Q');
+    await boot({ matterhorn: JSON.stringify({ vid: '"><img src=x>' }) });
+    expect(q<HTMLInputElement>('#vurl').value).toBe('qB3g1rMye7Q');
+  });
+
+  it('clearing the field goes back to the default video', async () => {
+    await boot({ matterhorn: JSON.stringify({ vid: 'dQw4w9WgXcQ' }) });
+    const input = q<HTMLInputElement>('#vurl');
+    expect(input.value).toBe('dQw4w9WgXcQ');
+    input.value = '   ';
+    input.dispatchEvent(new Event('change'));
+    expect(JSON.parse(localStorage.getItem('matterhorn')!).vid).toBe('qB3g1rMye7Q');
+    expect(q<HTMLInputElement>('#vurl').value).toBe('qB3g1rMye7Q');
+  });
+});

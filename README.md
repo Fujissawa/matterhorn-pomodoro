@@ -17,6 +17,9 @@ Written in **TypeScript** and **CSS**, built with **Vite**. The build turns the 
   Summit one to unlock the next.
 - **Study log**: 53 weeks of squares; finished sessions light up today, click a past day to tick it by hand;
   streaks and totals. The current month is always labelled at the right end.
+- **What did you study?**: when a focus session ends, a small box asks what it was about ("Bretton Woods").
+  The last topic is pre-filled, so Enter keeps it; Skip or Esc closes it. Topics are saved with that day: hover a
+  square to see them, and the study log shows "Studied today". They are included in the backup.
 - **Checklist**: your own tasks ("Study AWS", "10 push-ups"). _Daily_ tasks return unchecked every morning,
   _Today_ tasks disappear after the day. Tick everything for the "Perfect day" badge.
 - **Achievements**: 17 badges
@@ -31,7 +34,7 @@ Written in **TypeScript** and **CSS**, built with **Vite**. The build turns the 
 - **Backup**: export / import as JSON (merge, higher count wins) and a request for persistent storage
 - **Versioned data** (schema v3) with automatic migration, and read-only mode if the data comes from a newer app
 - Bell chimes and optional **brown noise** while focusing. Keys: `Space` start/pause, `R` reset, `B` brown noise, `V` video sound.
-- **Video sound** (optional): plays a YouTube video as background sound while you focus, and pauses it when you pause or take a break. It is exclusive with brown noise and uses the same volume slider. The video is set by `VIDEO_ID` in `src/video.ts`. Details: the player is only created the first time it is needed (no request to YouTube before that), it uses `youtube-nocookie.com`, and it stays visible in a panel, as YouTube's embed rules require (at least 200x200 px). It needs internet and an `http(s)` address, so it is disabled in the single-file build opened from `file://`, and the offline/PWA cache cannot cover it. YouTube/Google still receive the usual requests for the embedded player, so leave it off if you want zero external traffic.
+- **Video sound** (optional): plays a YouTube video as background sound while you focus, and pauses it when you pause or take a break. It is exclusive with brown noise and uses the same volume slider. To use another video, paste a YouTube link (or just its ID) into **Settings → Video**; it is saved with your settings and starts from the beginning. Clear the field to go back to the default video. The default is `DEFAULT_VIDEO_ID` in `src/config.ts`. Details: the player is only created the first time it is needed (no request to YouTube before that), it uses `youtube-nocookie.com`, and it stays visible in a panel, as YouTube's embed rules require (at least 200x200 px). It needs internet and an `http(s)` address, so it is disabled in the single-file build opened from `file://`, and the offline/PWA cache cannot cover it. YouTube/Google still receive the usual requests for the embedded player, so leave it off if you want zero external traffic.
 
 ## Develop
 

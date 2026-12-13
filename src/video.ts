@@ -9,11 +9,8 @@
    - YouTube's embed rules ask for a visible player of at least 200x200 px, so the player is shown in a panel
      whenever the sound is on (and hidden when it is off). It is not used as a hidden, audio-only source. */
 import { $ } from './dom';
-import { cfg } from './config';
+import { cfg, saveConfig } from './config';
 import { load, store } from './storage';
-
-/** The video to play. Change this ID (the part after `v=` in the YouTube link) to use another one. */
-export const VIDEO_ID = 'qB3g1rMye7Q';
 
 const ORIGIN = 'https://www.youtube-nocookie.com';
 const EMBED = ORIGIN + '/embed/';
@@ -87,14 +84,14 @@ function createFrame(autoplay: boolean): HTMLIFrameElement {
   const q = new URLSearchParams({
     enablejsapi: '1', // lets us send play / pause / volume commands
     loop: '1', // looping a single video needs the playlist parameter to be the same video
-    playlist: VIDEO_ID,
+    playlist: cfg.vid,
     playsinline: '1',
     rel: '0',
     autoplay: autoplay ? '1' : '0',
     origin: location.origin,
   });
   if (start) q.set('start', String(start));
-  f.src = `${EMBED}${encodeURIComponent(VIDEO_ID)}?${q}`;
+  f.src = `${EMBED}${encodeURIComponent(cfg.vid)}?${q}`;
   f.title = 'Video sound player';
   f.allow = 'autoplay; encrypted-media; picture-in-picture';
   f.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -130,8 +127,25 @@ export function setVideoVolume(): void {
   command('setVolume', [cfg.vol]);
 }
 
+function paintLink(): void {
+  $<HTMLAnchorElement>('vlink').href = `https://www.youtube.com/watch?v=${encodeURIComponent(cfg.vid)}`;
+}
+
+/** Switches to another video (chosen in Settings). It starts from the beginning, and if the sound is playing it
+    carries on with the new video. */
+export function setVideo(id: string): void {
+  if (id === cfg.vid) return;
+  cfg.vid = id;
+  saveConfig();
+  store(TKEY, null); // the saved position belonged to the old video
+  pos = savedPos = pendingSeek = 0;
+  frame?.remove();
+  frame = null;
+  paintLink();
+  syncVideo(wantPlaying);
+}
+
 export function initVideo(): void {
-  const link = $<HTMLAnchorElement>('vlink');
-  link.href = `https://www.youtube.com/watch?v=${encodeURIComponent(VIDEO_ID)}`;
+  paintLink();
   addEventListener('message', onMessage);
 }

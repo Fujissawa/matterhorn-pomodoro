@@ -107,6 +107,7 @@
       <label>Short break<input id="cs" type="number" min="1" max="60"></label>
       <label>Long break<input id="cl" type="number" min="1" max="90"></label>
       <label>Sound volume<input id="vol" type="range" min="0" max="100"></label>
+      <label class="vurl">Video (YouTube link or ID)<input id="vurl" type="text" spellcheck="false" autocomplete="off" placeholder="youtube.com/watch?v=…" title="Paste a YouTube link or video ID. Clear the field to go back to the default video."></label>
     </div>
   </details>
   <aside id="vpanel" class="vpanel" hidden aria-label="Video sound player">
@@ -124,6 +125,7 @@
     <span><span class="k">Days</span><span class="num" id="st-days">0</span></span>
     <span><span class="k">Today</span><span class="num" id="st-today">0</span></span>
   </div>
+  <p class="topics" id="topics" hidden><span class="k">Studied today</span><span id="topics-list"></span></p>
   <div class="hm">
     <div class="days-lbl"><span>Mon</span><span>Wed</span><span>Fri</span></div>
     <div class="scroller" id="scroller"><div class="months" id="months"></div><div class="cells" id="cells"></div></div>
@@ -156,6 +158,14 @@
 </details>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<form class="ask" id="ask" hidden autocomplete="off" aria-label="What did you study?">
+  <label for="ask-in">Focus session done. What did you study?</label>
+  <div class="row">
+    <input type="text" id="ask-in" maxlength="80" list="ask-recent" placeholder="e.g. Bretton Woods">
+    <datalist id="ask-recent"></datalist>
+    <button type="submit" class="primary">Save</button><button type="button" id="ask-skip">Skip</button>
+  </div>
+</form>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

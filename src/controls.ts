@@ -1,8 +1,9 @@
 import { $ } from './dom';
-import { cfg, saveConfig } from './config';
+import { cfg, saveConfig, parseVideoId, DEFAULT_VIDEO_ID } from './config';
 import { S, dur } from './state';
 import { setBrownVolume } from './audio';
-import { initVideo, setVideoVolume, videoSupported } from './video';
+import { initVideo, setVideo, setVideoVolume, videoSupported } from './video';
+import { toast } from './toast';
 import { buildBar, render } from './render';
 import { toggle, reset, saveTimer, syncAmbient } from './timer';
 import type { Mode } from './types';
@@ -44,6 +45,15 @@ export function initControls(): void {
     saveConfig();
     setBrownVolume(cfg.vol / 100);
     setVideoVolume();
+  };
+
+  const vurl = $<HTMLInputElement>('vurl');
+  vurl.value = cfg.vid;
+  vurl.onchange = () => {
+    const id = vurl.value.trim() ? parseVideoId(vurl.value) : DEFAULT_VIDEO_ID; // empty = back to the default
+    if (id) setVideo(id);
+    else toast('That is not a YouTube link or video ID.');
+    vurl.value = cfg.vid;
   };
 
   const durations: Array<[string, Mode]> = [
