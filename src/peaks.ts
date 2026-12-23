@@ -1,4 +1,5 @@
 import type { Checkpoint, Peak } from './types';
+import { EIGHT_THOUSANDERS } from './himalaya';
 
 /* Each mountain: silhouette + snow + shading (art), 3 route segments, 4 checkpoints, palette.
    Altitudes are real (Fuji stations and Kilimanjaro camps are typical, approximate values).
@@ -31,4 +32,5 @@ export const PEAKS: Peak[] = [
    '<path d="M960,206 L1000,198 C1030,198 1050,226 1068,268 C1090,330 1150,400 1260,470 C1340,520 1460,568 1620,588 L960,588Z" fill="url(#shG)"/>'),
   cp:[cp('Machame Gate',1640,480,574),cp('Shira Camp',3850,770,392),cp('Barafu Camp',4670,850,306),cp('Uhuru Peak',5895,996,212)],
   route:['M480,574 C540,540 640,520 700,450 C720,425 745,410 770,392','M770,392 C800,384 810,334 850,306','M850,306 C900,292 930,262 960,236 C975,224 985,216 996,212']},
+ ...EIGHT_THOUSANDERS,
 ];

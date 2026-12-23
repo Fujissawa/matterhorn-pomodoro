@@ -1,11 +1,11 @@
 import type { Streaks } from './types';
 import { $ } from './dom';
 import { on } from './events';
-import { PEAKS } from './peaks';
+import { EIGHT_THOUSANDERS } from './himalaya';
 import { meta, saveMeta, summits } from './meta';
 import { log, sessions, streaks } from './studylog';
 import { toast } from './toast';
-import { ymd } from './util';
+import { fmt, ymd } from './util';
 
 interface Achievement {
   id: string;
@@ -13,7 +13,13 @@ interface Achievement {
   d: string; // description
   g: string; // glyph shown on the badge
   t: (s: Streaks) => boolean; // unlocked?
+  msg?: string; // shown when it unlocks, instead of "Achievement: name"
 }
+
+/* The three ascent challenges, inspired by Nirmal Purja; completing all of them unlocks one more badge. */
+const k2x4 = (): boolean => summits('k2') >= 4;
+const everest9 = (): boolean => summits('everest') >= 9;
+const summits52 = (): boolean => EIGHT_THOUSANDERS.reduce((n, p) => n + summits(p.id), 0) >= 52;
 
 export const ACH: Achievement[] = [
   { id: 'first', n: 'First step', d: 'Finish a focus session', g: '1', t: () => sessions() >= 1 },
@@ -46,9 +52,31 @@ export const ACH: Achievement[] = [
   {
     id: 'tour',
     n: 'Grand tour',
-    d: 'Summit all four mountains',
+    d: 'Summit the Matterhorn, Mont Blanc, Mt Fuji and Kilimanjaro',
     g: '4/4',
-    t: () => PEAKS.every((p) => summits(p.id) > 0),
+    t: () => ['matterhorn', 'montblanc', 'fuji', 'kilimanjaro'].every((id) => summits(id) > 0),
+  },
+  ...EIGHT_THOUSANDERS.map((p): Achievement => {
+    const alt = p.cp[3].a;
+    return { id: p.id, n: p.name, d: `Summit ${p.name} (${fmt(alt)} m)`, g: String(alt), t: () => summits(p.id) > 0 };
+  }),
+  {
+    id: 'all8000',
+    n: 'Climbing Beyond Possible',
+    d: 'Summit all 14 eight-thousanders',
+    g: '14/14',
+    t: () => EIGHT_THOUSANDERS.every((p) => summits(p.id) > 0),
+  },
+  { id: 'k2x4', n: 'K2 four times', d: 'Summit K2 4 times', g: 'K2×4', t: k2x4 },
+  { id: 'everest9', n: 'Everest nine times', d: 'Summit Mount Everest 9 times', g: 'EV×9', t: everest9 },
+  { id: 'summits52', n: '52 summits', d: 'Reach 52 eight-thousander summits in total', g: '52', t: summits52 },
+  {
+    id: 'purja',
+    n: 'Brave like Nirmal Purja',
+    d: 'Summit K2 4 times, Everest 9 times, and reach 52 eight-thousander summits in total',
+    g: '3/3',
+    t: () => k2x4() && everest9() && summits52(),
+    msg: 'You are brave like Nirmal Purja, congrats.',
   },
   { id: 'safe', n: 'Safe camp', d: 'Export a backup of your data', g: '↓', t: () => !!meta.exported },
 ];
@@ -63,7 +91,7 @@ export function renderAch(): void {
     const b = document.createElement('div');
     b.className = 'bd' + (u ? ' on' : '');
     b.title = u ? `${a.n} · ${a.d} (unlocked ${u})` : `Locked · ${a.d}`;
-    b.innerHTML = `<b>${a.g}</b><span>${a.n}</span>`; // glyph and name are constants of this file, never user data
+    b.innerHTML = `<b>${a.g}</b><span>${a.n.replace(/(Shisha|Kangchen)/, '$1&shy;')}</span>`; // glyph and name are constants of this file, never user data
     box.appendChild(b);
   });
   $('achsum').textContent = n + '/' + ACH.length;
@@ -75,7 +103,7 @@ export function checkAch(silent?: boolean): void {
   ACH.forEach((a) => {
     if (!meta.ach[a.id] && a.t(st)) {
       meta.ach[a.id] = ymd(new Date());
-      if (!silent) toast('Achievement: ' + a.n);
+      if (!silent) toast(a.msg ?? 'Achievement: ' + a.n);
     }
   });
   saveMeta();

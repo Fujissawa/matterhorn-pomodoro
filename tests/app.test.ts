@@ -34,12 +34,12 @@ describe('the whole app', () => {
     MONTHS.forEach((m) => expect(labels).toContain(m));
   });
 
-  it('17 achievements and 4 mountains (3 locked)', async () => {
+  it('36 achievements and 18 mountains (17 locked)', async () => {
     await boot();
-    expect(qa('#badges .bd').length).toBe(17);
-    expect(text('#achsum')).toBe('0/17');
-    expect(qa('#peak option').length).toBe(4);
-    expect(qa<HTMLOptionElement>('#peak option').filter((o) => o.disabled).length).toBe(3);
+    expect(qa('#badges .bd').length).toBe(36);
+    expect(text('#achsum')).toBe('0/36');
+    expect(qa('#peak option').length).toBe(18);
+    expect(qa<HTMLOptionElement>('#peak option').filter((o) => o.disabled).length).toBe(17);
   });
 
   it('ticking days by hand builds a streak', async () => {
@@ -63,12 +63,60 @@ describe('the whole app', () => {
 
   it('every mountain draws its scene', async () => {
     const { scene } = await boot();
-    for (const id of ['montblanc', 'fuji', 'kilimanjaro', 'matterhorn']) {
+    const { PEAKS } = await import('../src/peaks');
+    for (const { id } of [...PEAKS].reverse()) {
       scene.setPeak(id);
       expect(qa('#cps g').length, id).toBe(4);
       expect(qa('#peakart #mtnShape').length, id).toBe(1);
     }
   });
+
+  it('the 14 eight-thousanders: all above 8,000 m, lowest to highest, with rising checkpoints', async () => {
+    await boot();
+    const { EIGHT_THOUSANDERS } = await import('../src/himalaya');
+    const tops = EIGHT_THOUSANDERS.map((p) => p.cp[3].a);
+    expect(tops.length).toBe(14);
+    expect(Math.min(...tops)).toBeGreaterThan(8000);
+    expect(tops).toEqual([...tops].sort((a, b) => a - b));
+    for (const p of EIGHT_THOUSANDERS) {
+      const alts = p.cp.map((c) => c.a);
+      expect(alts, p.id).toEqual([...new Set(alts)].sort((a, b) => a - b));
+    }
+  });
+
+  it('"Grand tour" needs only the first four mountains; Climbing Beyond Possible needs all 14', async () => {
+    const { EIGHT_THOUSANDERS } = await import('../src/himalaya');
+    const four = { matterhorn: 1, montblanc: 1, fuji: 1, kilimanjaro: 1 };
+    const ach = () => JSON.parse(localStorage.getItem('matterhorn-meta')!).ach;
+    await boot({ 'matterhorn-meta': JSON.stringify({ summits: four }) });
+    expect(ach().tour).toBeTruthy();
+    expect(ach().all8000).toBeUndefined();
+    const all = Object.fromEntries(EIGHT_THOUSANDERS.map((p) => [p.id, 1]));
+    await boot({ 'matterhorn-meta': JSON.stringify({ summits: { ...four, ...all } }) });
+    expect(ach().all8000).toBeTruthy();
+  });
+
+  it('K2 x4, Everest x9 and 52 eight-thousander summits together unlock the Nirmal Purja badge', async () => {
+    const ach = () => JSON.parse(localStorage.getItem('matterhorn-meta')!).ach;
+    const start = (s: Record<string, number>) => boot({ 'matterhorn-meta': JSON.stringify({ summits: s }) });
+    // one short of each target; summits of the first four mountains do not count towards the 52
+    await start({ k2: 3, everest: 8, makalu: 40, fuji: 20 });
+    for (const id of ['k2x4', 'everest9', 'summits52', 'purja']) expect(ach()[id], id).toBeUndefined();
+    await start({ k2: 4, everest: 9, makalu: 38 });
+    expect([!!ach().k2x4, !!ach().everest9, !!ach().summits52, !!ach().purja]).toEqual([true, true, false, false]);
+
+    // the 9th Everest summit completes the set, in the real flow, and shows the message
+    const { timer } = await boot({
+      'matterhorn-meta': JSON.stringify({ summits: { lhotse: 1, kangchenjunga: 1, k2: 42, everest: 8 } }),
+      matterhorn: JSON.stringify({ peak: 'everest' }),
+    });
+    expect(ach().purja).toBeUndefined();
+    const shown: string[] = [];
+    new MutationObserver(() => shown.push(text('#toast'))).observe(q('#toast'), { childList: true });
+    for (let i = 0; i < 8; i++) timer.advance(true, true);
+    expect(ach().purja).toBeTruthy();
+    await vi.waitFor(() => expect(shown).toContain('You are brave like Nirmal Purja, congrats.'), 60_000);
+  }, 70_000);
 
   it('export then import into a fresh page restores log and summits; old v2 backups still import', async () => {
     const { timer, backup } = await boot();

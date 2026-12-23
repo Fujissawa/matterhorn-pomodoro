@@ -1,4 +1,4 @@
-import type { Checkpoint } from './types';
+import type { Checkpoint, Peak } from './types';
 import { $, svg } from './dom';
 import { PEAKS } from './peaks';
 import { cfg, saveConfig } from './config';
@@ -16,7 +16,7 @@ export const route: { cp: Checkpoint[]; a0: number; a1: number; segs: Array<{ p:
 let seed = 7;
 const rnd = (): number => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
-/* trees: spruces for the Alps and Japan, acacias for Africa */
+/* trees: spruces for the Alps and Japan, acacias for Africa, none in the high Himalaya and Karakoram */
 const spruce = (x: number, y: number, h: number): string => {
   const w = h * 0.3;
   return `M${x},${y - h} L${x + w * 0.5},${y - h * 0.62} L${x + w * 0.25},${y - h * 0.62} L${x + w * 0.8},${y - h * 0.3} L${x + w * 0.4},${y - h * 0.3} L${x + w},${y} L${x - w},${y} L${x - w * 0.4},${y - h * 0.3} L${x - w * 0.8},${y - h * 0.3} L${x - w * 0.25},${y - h * 0.62} L${x - w * 0.5},${y - h * 0.62}Z `;
@@ -24,7 +24,13 @@ const spruce = (x: number, y: number, h: number): string => {
 const acacia = (x: number, y: number, h: number): string =>
   `M${x - 1.5},${y} V${y - h * 0.62} L${x - h * 0.55},${y - h * 0.78} Q${x},${y - h * 1.08} ${x + h * 0.55},${y - h * 0.78} L${x + 1.5},${y - h * 0.62} V${y}Z `;
 
-function drawTrees(style: 'spruce' | 'acacia'): void {
+function drawTrees(style: Peak['trees']): void {
+  $('pines').innerHTML = '';
+  if (style === 'none') {
+    $('forest').setAttribute('d', '');
+    $('forest2').setAttribute('d', '');
+    return;
+  }
   seed = 7;
   const T = style === 'acacia' ? acacia : spruce;
   let d = '';
@@ -37,7 +43,6 @@ function drawTrees(style: 'spruce' | 'acacia'): void {
   for (let x = -806; x <= 2130; x += 14) d2 += T(x + rnd() * 8, 574, 14 + rnd() * 16);
   $('forest2').setAttribute('d', d2);
   const pines = $('pines');
-  pines.innerHTML = '';
   const front: Array<[number, number, number]> = [
     [18, 620, 70],
     [48, 640, 90],

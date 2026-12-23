@@ -57,7 +57,7 @@ export interface Peak {
   m0: string;
   m1: string;
   sky: string;
-  trees: 'spruce' | 'acacia';
+  trees: 'spruce' | 'acacia' | 'none';
   cp: Checkpoint[];
   route: string[];
 }

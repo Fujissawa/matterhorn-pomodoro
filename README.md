@@ -13,7 +13,9 @@ Written in **TypeScript** and **CSS**, built with **Vite**. The build turns the 
 ## Features
 
 - Cycle of 4 focus sessions: **50 min** focus, **10 min** short break, **15 min** long break (configurable)
-- **Four mountains**: Matterhorn (4,478 m), Mont Blanc (4,806 m), Mt Fuji (3,776 m), Kilimanjaro (5,895 m).
+- **18 mountains**: Matterhorn (4,478 m), Mont Blanc (4,806 m), Mt Fuji (3,776 m), Kilimanjaro (5,895 m), then the
+  **14 eight-thousanders** from lowest to highest: Shishapangma, Gasherbrum II, Broad Peak, Gasherbrum I, Annapurna,
+  Nanga Parbat, Manaslu, Dhaulagiri, Cho Oyu, Makalu, Lhotse, Kangchenjunga, K2 and Mount Everest (8,849 m).
   Summit one to unlock the next.
 - **Study log**: 53 weeks of squares; finished sessions light up today, click a past day to tick it by hand;
   streaks and totals. The current month is always labelled at the right end.
@@ -22,7 +24,9 @@ Written in **TypeScript** and **CSS**, built with **Vite**. The build turns the 
   square to see them, and the study log shows "Studied today". They are included in the backup.
 - **Checklist**: your own tasks ("Study AWS", "10 push-ups"). _Daily_ tasks return unchecked every morning,
   _Today_ tasks disappear after the day. Tick everything for the "Perfect day" badge.
-- **Achievements**: 17 badges
+- **Achievements**: 36 badges. "Climbing Beyond Possible" is for all 14 eight-thousanders; K2 4 times, Everest
+  9 times and 52 eight-thousander summits in total each have their own badge, and all three together unlock a
+  final one
 - **Survives a reload**: the timer stores an absolute end time. A phase that ended while the page was closed
   counts if it ended up to 15 minutes ago; older than that it is not counted; state older than 12 h is dropped.
 - **Survives a power cut or crash**: a running timer is saved every 5 s and marked when the page closes normally.
@@ -101,6 +105,7 @@ src/
   config.ts            settings            meta.ts       summits, achievements, flags
   state.ts             timer state         timer.ts      phases, persistence across reloads
   render.ts            clock, bar, climber scene.ts      mountains, trees, route
+  peaks.ts             mountain data      himalaya.ts   the 14 eight-thousanders
   audio.ts             bells, brown noise  notify.ts     opt-in notifications
   video.ts             optional YouTube video sound (iframe + postMessage)
   studylog.ts          GitHub-style grid   achievements.ts, peakui.ts, todos.ts, backup.ts
