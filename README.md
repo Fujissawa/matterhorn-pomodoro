@@ -1,8 +1,6 @@
 # Matterhorn Pomodoro
 
-A Pomodoro timer that runs in your browser. Each focus session takes you higher up the Hörnli ridge of the
-Matterhorn, from Zermatt (1,608 m) to the summit (4,478 m), and every finished session fills a square in a
-GitHub-style study log.
+A Pomodoro timer that runs in your browser. Each focus session takes you higher up one of the 14 eight-thousanders, and every finished session fills a square in a GitHub-style study log. The Matterhorn, Mont Blanc, Mount Fuji and Kilimanjaro are also waiting to be climbed.
 
 No account, no backend, no tracking: your data stays in your browser. By default the app makes no external requests; the only exception is the optional **video sound** (see below), which loads a YouTube player when you turn it on.
 
